@@ -1,0 +1,13 @@
+<?xml version=\"1.0\" encoding=\"utf-8\"?>
+<Sysmon schemaversion=\"4.82\">
+  <HashAlgorithms>md5,sha256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch=\"include\">
+      <CommandLine condition=\"contains\">powershell.exe</CommandLine>
+      <CommandLine condition=\"contains\">mimikatz.exe</CommandLine>
+    </ProcessCreate>
+    <ImageLoad onmatch=\"include\">
+      <Image condition=\"end with\">\\lsass.exe</Image>
+    </ImageLoad>
+  </EventFiltering>
+</Sysmon>
